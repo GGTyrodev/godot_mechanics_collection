@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://8kxtlfc5u2oa"]
+
+[ext_resource type="Texture2D" uid="uid://d0otokf5ledun" path="res://icon.svg" id="1_gld60"]
+[ext_resource type="PackedScene" uid="uid://ddepvwt4f36ks" path="res://8-direction walk/scenes/world_playable_character.tscn" id="1_h34vj"]
+[ext_resource type="Script" uid="uid://btcx1mvxnrcb0" path="res://topdown_world_item_action/scripts/simple_inventory.gd" id="3_vrqax"]
+[ext_resource type="Script" uid="uid://c8simwaxdejpr" path="res://topdown_world_item_action/scripts/player_interaction.gd" id="4_bfxkm"]
+[ext_resource type="Script" uid="uid://c2el4ukq2wbre" path="res://topdown_world_item_action/scripts/playable_character.gd" id="5_ce7jo"]
+[ext_resource type="Texture2D" uid="uid://xj0eilgen64d" path="res://topdown_world_item_action/assets/firearm-ocal-scalable/scalable/assault_rifle/m16.svg" id="7_qrepg"]
+[ext_resource type="Script" uid="uid://r47i7nkc7q8k" path="res://topdown_world_item_action/scripts/item_data.gd" id="8_sdwfx"]
+[ext_resource type="PackedScene" uid="uid://b83fpr13akl0m" path="res://topdown_world_item_action/scenes/WorldItem.tscn" id="9_p6sas"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hsh36"]
+size = Vector2(78, 28)
+
+[sub_resource type="Resource" id="Resource_ksuur"]
+script = ExtResource("8_sdwfx")
+item_id = "R1"
+display_name = "Auto-Rifle"
+description = "Automatic Rifle"
+icon = ExtResource("7_qrepg")
+world_texture = ExtResource("7_qrepg")
+metadata/_custom_type_script = "uid://r47i7nkc7q8k"
+
+[node name="GameWorld" type="Node2D" unique_id=624139450]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=144878492]
+position = Vector2(-17.000244, -7)
+scale = Vector2(38.296875, 25.296875)
+texture = ExtResource("1_gld60")
+
+[node name="playable_character" parent="." unique_id=2033703267 instance=ExtResource("1_h34vj")]
+script = ExtResource("5_ce7jo")
+interaction_origin = Vector2(7, 102)
+interaction_reach = 48.0
+rotate_interaction_area = true
+
+[node name="SimpleInventory" type="Node" parent="playable_character" unique_id=57555871]
+script = ExtResource("3_vrqax")
+
+[node name="PlayerInteraction" type="Area2D" parent="playable_character" unique_id=564618458]
+position = Vector2(7, 150)
+script = ExtResource("4_bfxkm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="playable_character/PlayerInteraction" unique_id=343991444]
+shape = SubResource("RectangleShape2D_hsh36")
+
+[node name="WorldItem" parent="." unique_id=359078822 instance=ExtResource("9_p6sas")]
+position = Vector2(634, 502)
+scale = Vector2(0.5, 0.5)
+item_data = SubResource("Resource_ksuur")

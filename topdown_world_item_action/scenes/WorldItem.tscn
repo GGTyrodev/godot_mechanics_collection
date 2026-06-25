@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://b83fpr13akl0m"]
+
+[ext_resource type="Script" uid="uid://bvwmcmv7unw44" path="res://topdown_world_item_action/scripts/world_item.gd" id="1_y5yjj"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_y5yjj"]
+radius = 75.32596
+
+[node name="WorldItem" type="Area2D" unique_id=628044829]
+script = ExtResource("1_y5yjj")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=507706413]
+texture_filter = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1056694312]
+shape = SubResource("CircleShape2D_y5yjj")
