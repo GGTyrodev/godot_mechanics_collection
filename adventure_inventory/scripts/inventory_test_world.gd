@@ -22,10 +22,11 @@ func _ready() -> void:
 	print("Adding potion x10")
 	inventory.add_item(potion, 10)
 	
-	inventory_panel.visible = false
+	if inventory_panel != null:
+		inventory_panel.visible = false
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("toggle_inventory"):
+	if event.is_action_pressed("toggle_inventory") and inventory_panel != null:
 		inventory_panel.visible = not inventory_panel.visible
 		
 func _on_inventory_changed() -> void:

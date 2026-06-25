@@ -43,7 +43,7 @@ func interact(actor: Node) -> bool:
 	var inventory := _find_inventory(actor)
 
 	if inventory == null:
-		push_warning("%s cannot use %s because no AdventureInventory was found." % [actor.name, required_item.get_label()])
+		push_warning("%s cannot use %s because no AdventureInventory was found." % [_get_actor_label(actor), required_item.get_label()])
 		return false
 
 	if not inventory.has_item(required_item, required_quantity):
@@ -79,3 +79,10 @@ func _find_inventory(actor: Node) -> AdventureInventory:
 			return child
 
 	return null
+
+
+func _get_actor_label(actor: Node) -> String:
+	if actor == null:
+		return "Unknown actor"
+
+	return actor.name

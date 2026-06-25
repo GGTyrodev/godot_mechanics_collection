@@ -6,7 +6,7 @@ signal picked_up(item_data: ItemData, quantity: int, picker: Node)
 
 @export var item_data: ItemData:
 	set(value):
-		item_data = value
+		field = value
 		_refresh_sprite()
 @export_range(1, 999) var quantity := 1
 @export var action_text := "Pick up"
@@ -73,7 +73,7 @@ func interact(actor: Node) -> bool:
 	var inventory := _find_inventory(actor)
 
 	if inventory == null:
-		push_warning("%s cannot pick up %s because no SimpleInventory was found." % [actor.name, item_data.get_label()])
+		push_warning("%s cannot pick up %s because no SimpleInventory was found." % [_get_actor_label(actor), item_data.get_label()])
 		return false
 
 	if not inventory.add_item(item_data, quantity):
@@ -97,3 +97,10 @@ func _find_inventory(actor: Node) -> SimpleInventory:
 			return child
 
 	return null
+
+
+func _get_actor_label(actor: Node) -> String:
+	if actor == null:
+		return "Unknown actor"
+
+	return actor.name

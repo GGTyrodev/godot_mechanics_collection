@@ -46,6 +46,11 @@ func _ensure_slot_views() -> void:
 	if slot_view_scene == null:
 		return
 
+	while grid.get_child_count() > inventory.slots.size():
+		var extra_slot_view := grid.get_child(grid.get_child_count() - 1)
+		grid.remove_child(extra_slot_view)
+		extra_slot_view.queue_free()
+
 	while grid.get_child_count() < inventory.slots.size():
 		var slot_view := slot_view_scene.instantiate()
 		grid.add_child(slot_view)
@@ -115,6 +120,7 @@ func _clear_hover_if_still_exited(slot_index: int) -> void:
 		return
 
 	_show_selected_details()
+
 
 func _show_details_or_selected(slot: AdventureInventorySlot) -> void:
 	if details_panel == null:

@@ -47,7 +47,7 @@ func clear_slot() -> void:
 	visible = not hide_when_empty
 
 
-func _set_children_mouse_filter(node: Node, next_mouse_filter: MouseFilter) -> void:
+func _set_children_mouse_filter(node: Node, next_mouse_filter: int) -> void:
 	for child in node.get_children():
 		if child is Control:
 			child.mouse_filter = next_mouse_filter

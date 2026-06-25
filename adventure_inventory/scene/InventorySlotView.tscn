@@ -11,6 +11,7 @@ script = ExtResource("1_ykvle")
 layout_mode = 0
 offset_right = 64.0
 offset_bottom = 64.0
+mouse_filter = 2
 texture = ExtResource("2_twb8i")
 
 [node name="Icon" type="TextureRect" parent="." unique_id=1138376776]
@@ -37,5 +38,6 @@ offset_left = -24.0
 offset_top = -23.0
 grow_horizontal = 0
 grow_vertical = 0
+mouse_filter = 2
 horizontal_alignment = 2
 vertical_alignment = 2
