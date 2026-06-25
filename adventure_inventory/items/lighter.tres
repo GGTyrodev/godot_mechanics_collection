@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="AdventureItemData" format=3 uid="uid://c52i6wl6acv51"]
+
+[ext_resource type="Script" uid="uid://btgjq3v8xbo4v" path="res://adventure_inventory/scripts/adventure_item_data.gd" id="1_e7ttb"]
+[ext_resource type="Texture2D" uid="uid://cu2cuytqxfob" path="res://adventure_inventory/assets/inventory_items/lighter.png" id="1_f0ca4"]
+
+[resource]
+script = ExtResource("1_e7ttb")
+item_id = "lighter"
+display_name = "Lighter"
+description = "Can burn small things, maybe set something on fire"
+icon = ExtResource("1_f0ca4")
+world_texture = ExtResource("1_f0ca4")
+metadata/_custom_type_script = "uid://btgjq3v8xbo4v"

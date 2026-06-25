@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AdventureItemData" format=3 uid="uid://cj6rhag776ii4"]
+
+[ext_resource type="Texture2D" uid="uid://ds8lhv82heuyl" path="res://adventure_inventory/assets/inventory_items/tape.png" id="1_p5uu1"]
+[ext_resource type="Script" uid="uid://btgjq3v8xbo4v" path="res://adventure_inventory/scripts/adventure_item_data.gd" id="1_pdkm3"]
+
+[resource]
+script = ExtResource("1_pdkm3")
+item_id = "tape"
+display_name = "Tape"
+description = "Used to wrap something, or maybe put things together..."
+icon = ExtResource("1_p5uu1")
+world_texture = ExtResource("1_p5uu1")
+max_stack = 5
+metadata/_custom_type_script = "uid://btgjq3v8xbo4v"

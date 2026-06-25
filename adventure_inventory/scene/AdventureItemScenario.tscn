@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://adventure_inventory/scripts/adventure_item_scenario.gd" id="1_scenario"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_scenario"]
+size = Vector2(96, 64)
+
+[node name="AdventureItemScenario" type="Area2D"]
+script = ExtResource("1_scenario")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_scenario")
+
+[node name="Label" type="Label" parent="."]
+offset_left = -48.0
+offset_top = -52.0
+offset_right = 48.0
+offset_bottom = -28.0
+horizontal_alignment = 1
