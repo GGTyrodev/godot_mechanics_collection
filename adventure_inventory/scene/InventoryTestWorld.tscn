@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cvhttvdqxo5et"]
+
+[ext_resource type="Script" uid="uid://cgatxmfdjw426" path="res://adventure_inventory/scripts/inventory_test_world.gd" id="1_iba5w"]
+[ext_resource type="Script" uid="uid://cpx6qp4jlm361" path="res://adventure_inventory/scripts/adventure_inventory.gd" id="2_8qv8b"]
+[ext_resource type="Resource" uid="uid://cj6rhag776ii4" path="res://adventure_inventory/items/tape.tres" id="2_bxf25"]
+[ext_resource type="PackedScene" uid="uid://dc88l4675mcgo" path="res://adventure_inventory/scene/InventoryPanel.tscn" id="4_bxf25"]
+
+[node name="InventoryTestWorld" type="Node2D" unique_id=1289241943 node_paths=PackedStringArray("inventory_panel")]
+script = ExtResource("1_iba5w")
+potion = ExtResource("2_bxf25")
+inventory_panel = NodePath("InventoryPanel")
+
+[node name="AdventureInventory" type="Node" parent="." unique_id=1349125915]
+script = ExtResource("2_8qv8b")
+metadata/_custom_type_script = "uid://cpx6qp4jlm361"
+
+[node name="InventoryPanel" parent="." unique_id=65225539 instance=ExtResource("4_bxf25")]
+inventory_path = NodePath("../AdventureInventory")

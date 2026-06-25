@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="AdventureItemData" format=3 uid="uid://bktyys580apbf"]
+
+[ext_resource type="Texture2D" uid="uid://jdnnettn7u5i" path="res://adventure_inventory/assets/inventory_items/bulb.png" id="1_ab5op"]
+[ext_resource type="Script" uid="uid://btgjq3v8xbo4v" path="res://adventure_inventory/scripts/adventure_item_data.gd" id="1_sux8d"]
+
+[resource]
+script = ExtResource("1_sux8d")
+item_id = "bulb"
+display_name = "Bulb"
+description = "A functioning Bulb... stocked for replacement"
+icon = ExtResource("1_ab5op")
+world_texture = ExtResource("1_ab5op")
+metadata/_custom_type_script = "uid://btgjq3v8xbo4v"

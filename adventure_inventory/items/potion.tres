@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AdventureItemData" format=3 uid="uid://bg5a3pyx1ls27"]
+
+[ext_resource type="Texture2D" uid="uid://bbrtnqr6fpmdh" path="res://topdown_world_item_action/assets/firearm-ocal-scalable/scalable/pistol/357_revolver.svg" id="1_242xy"]
+[ext_resource type="Script" uid="uid://btgjq3v8xbo4v" path="res://adventure_inventory/scripts/adventure_item_data.gd" id="1_ddvdu"]
+
+[resource]
+script = ExtResource("1_ddvdu")
+item_id = "potion"
+display_name = "Potion"
+description = "Restore a little health"
+icon = ExtResource("1_242xy")
+world_texture = ExtResource("1_242xy")
+max_stack = 15
+metadata/_custom_type_script = "uid://btgjq3v8xbo4v"
