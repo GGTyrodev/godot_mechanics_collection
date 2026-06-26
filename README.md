@@ -1,2 +1,35 @@
 # godot_mechanics_collection
-My Collection of godot game mechanics
+
+A collection of small Godot mechanics projects. Each folder is meant to capture one focused gameplay step with its own scenes, scripts, and assets, so the progression from basic movement to item interaction and inventory behavior stays easy to inspect.
+
+## Projects
+
+### 8-direction walk
+
+This project demonstrates a top-down `CharacterBody2D` player that can move in eight directions using Godot input actions. It includes idle and directional run animations, speed switching between walking and running, and direction tracking so the character keeps a consistent facing state when movement stops. This is the base movement layer used by later mechanics in the collection.
+
+Main scene:
+
+```text
+8-direction walk/scenes/8dw_world.tscn
+```
+
+### topdown_world_item_action
+
+This project adds world item interaction on top of the movement foundation. It introduces reusable item data, world pickup items, a player interaction `Area2D` that follows the player's facing direction, and a simple inventory node that receives picked-up items. The goal of this step is to prove the loop of placing an item in the world, detecting it as an interactable, pressing the interact action, adding it to inventory data, and removing the world item.
+
+Main scene:
+
+```text
+topdown_world_item_action/scenes/GameWorld.tscn
+```
+
+### adventure_inventory
+
+This project evolves the pickup mechanic into a more complete inventory experience. It includes slot-based inventory storage, stacking rules, item resources, a skinned inventory grid, hover details, inventory toggling, world pickups that add items to the bag, and scenario areas that consume required inventory items. This folder focuses mainly on inventory UI and interactions involving items already contained in the player's inventory.
+
+Main scene:
+
+```text
+adventure_inventory/scene/AdventureInventoryWorld.tscn
+```

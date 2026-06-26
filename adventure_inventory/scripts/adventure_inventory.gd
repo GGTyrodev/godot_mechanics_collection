@@ -7,9 +7,12 @@ signal item_rejected(item_data: AdventureItemData, quantity: int)
 
 @export_range(1, 120) var slot_count := 24:
 	set(value):
-		field = value
+		_slot_count = value
 		_resize_slots()
+	get:
+		return _slot_count
 
+var _slot_count := 24
 var slots: Array[AdventureInventorySlot] = []
 
 
@@ -130,10 +133,10 @@ func _resize_slots() -> void:
 	if slots == null:
 		return
 
-	while slots.size() < slot_count:
+	while slots.size() < _slot_count:
 		slots.append(AdventureInventorySlot.new())
 
-	while slots.size() > slot_count:
+	while slots.size() > _slot_count:
 		slots.pop_back()
 
 

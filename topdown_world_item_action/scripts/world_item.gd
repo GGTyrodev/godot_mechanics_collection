@@ -6,14 +6,17 @@ signal picked_up(item_data: ItemData, quantity: int, picker: Node)
 
 @export var item_data: ItemData:
 	set(value):
-		field = value
+		_item_data = value
 		_refresh_sprite()
+	get:
+		return _item_data
 @export_range(1, 999) var quantity := 1
 @export var action_text := "Pick up"
 @export var fallback_to_icon := true
 
 @onready var sprite: Sprite2D = get_node_or_null("Sprite2D")
 
+var _item_data: ItemData
 var is_available := true
 
 
