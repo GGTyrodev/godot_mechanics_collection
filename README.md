@@ -33,3 +33,12 @@ Main scene:
 ```text
 adventure_inventory/scene/AdventureInventoryWorld.tscn
 ```
+### basic_platforming
+
+This project demonstrate a simple platforming movement inspired by classic retro video game "Megaman"
+
+Main scene:
+
+```text
+basic_platforming/scenes/level.tscn
+```
