@@ -1,0 +1,117 @@
+[gd_scene format=3 uid="uid://bmnpumol12ace"]
+
+[ext_resource type="Script" uid="uid://ctdsyo7s6jkg6" path="res://basic_platforming/scripts/player.gd" id="1_x56t1"]
+[ext_resource type="Texture2D" uid="uid://b2spiqe6u85o5" path="res://basic_platforming/assets/captain_clown/idle_anim/Idle Sword 01.png" id="1_xt0cm"]
+[ext_resource type="Texture2D" uid="uid://d0oorrwu0m6hn" path="res://basic_platforming/assets/captain_clown/fall_anim/Fall Sword 01.png" id="2_vmpea"]
+[ext_resource type="Texture2D" uid="uid://bcknicchtialh" path="res://basic_platforming/assets/captain_clown/idle_anim/Idle Sword 02.png" id="2_x56t1"]
+[ext_resource type="Texture2D" uid="uid://bxj2cxf4cecc5" path="res://basic_platforming/assets/captain_clown/idle_anim/Idle Sword 03.png" id="3_r588p"]
+[ext_resource type="Texture2D" uid="uid://kobsrqsrlp5i" path="res://basic_platforming/assets/captain_clown/ground_anim/Ground Sword 01.png" id="3_wmugq"]
+[ext_resource type="Texture2D" uid="uid://01s3nfyyb82m" path="res://basic_platforming/assets/captain_clown/ground_anim/Ground Sword 02.png" id="4_72kbk"]
+[ext_resource type="Texture2D" uid="uid://dgla6hrwpo5rw" path="res://basic_platforming/assets/captain_clown/idle_anim/Idle Sword 04.png" id="4_xh8xa"]
+[ext_resource type="Texture2D" uid="uid://bmash3u4jeuln" path="res://basic_platforming/assets/captain_clown/idle_anim/Idle Sword 05.png" id="5_vyp7d"]
+[ext_resource type="Texture2D" uid="uid://kqvc2um5ujni" path="res://basic_platforming/assets/captain_clown/jump_anim/Jump Sword 01.png" id="10_35eow"]
+[ext_resource type="Texture2D" uid="uid://cw5ky36wwh18u" path="res://basic_platforming/assets/captain_clown/jump_anim/Jump Sword 02.png" id="11_dr8dq"]
+[ext_resource type="Texture2D" uid="uid://bdywjtro33o2" path="res://basic_platforming/assets/captain_clown/jump_anim/Jump Sword 03.png" id="12_77aqt"]
+[ext_resource type="Texture2D" uid="uid://bjmsie5lsysmk" path="res://basic_platforming/assets/captain_clown/run_anim/Run Sword 01.png" id="13_flkvr"]
+[ext_resource type="Texture2D" uid="uid://dmn68u48iwre7" path="res://basic_platforming/assets/captain_clown/run_anim/Run Sword 02.png" id="14_g2dx3"]
+[ext_resource type="Texture2D" uid="uid://t47q37tmj8qv" path="res://basic_platforming/assets/captain_clown/run_anim/Run Sword 03.png" id="15_rny6k"]
+[ext_resource type="Texture2D" uid="uid://caxydw3phcj4x" path="res://basic_platforming/assets/captain_clown/run_anim/Run Sword 04.png" id="16_l8m7w"]
+[ext_resource type="Texture2D" uid="uid://m5cis77ce7lo" path="res://basic_platforming/assets/captain_clown/run_anim/Run Sword 05.png" id="17_7pkg8"]
+[ext_resource type="Texture2D" uid="uid://b5dtbfa66cpeb" path="res://basic_platforming/assets/captain_clown/run_anim/Run Sword 06.png" id="18_45tdc"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hq127"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_vmpea")
+}],
+"loop": 0,
+"name": &"fall",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_wmugq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_72kbk")
+}],
+"loop": 0,
+"name": &"ground",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_xt0cm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_x56t1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_r588p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_xh8xa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_vyp7d")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_35eow")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_dr8dq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_77aqt")
+}],
+"loop": 0,
+"name": &"jump",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("13_flkvr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_g2dx3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_rny6k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_l8m7w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_7pkg8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_45tdc")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 10.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2ltsv"]
+radius = 15.0
+height = 54.0
+
+[node name="Player" type="CharacterBody2D" unique_id=1661644939]
+script = ExtResource("1_x56t1")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=364519458]
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_hq127")
+animation = &"ground"
+frame = 1
+frame_progress = 1.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=993656367]
+position = Vector2(0, -3)
+shape = SubResource("CapsuleShape2D_2ltsv")

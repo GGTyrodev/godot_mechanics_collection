@@ -11,8 +11,8 @@ config_version=5
 [application]
 
 config/name="godot_mechanics_collection"
-run/main_scene="uid://pu05fgecm476"
-config/features=PackedStringArray("4.6", "GL Compatibility")
+run/main_scene="uid://4mckgqw11ofe"
+config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
 [input]
