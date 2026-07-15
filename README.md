@@ -42,3 +42,13 @@ Main scene:
 ```text
 basic_platforming/scenes/level.tscn
 ```
+
+### grid-based 4-direction movement
+
+This project demonstrate a 4-directional movement based on grid. It includes classic 4-directional movement that checks up the next tile if it is walkable or not. So, collision is done by comparing coordinates for each tiles and get the properties of is_walkable. The tiles is generated with a script that instantiate wall tile prefab to a layout that already predefined in the script.
+
+Main scene:
+
+```text
+grid-based-4-direction-movement/scenes/main.tscn
+```
