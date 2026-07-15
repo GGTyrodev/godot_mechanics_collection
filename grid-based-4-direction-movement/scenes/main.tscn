@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://de2bw5psijynh"]
+
+[ext_resource type="PackedScene" uid="uid://bov2u3s4x08at" path="res://grid-based-4-direction-movement/scenes/player.tscn" id="1_bdhqf"]
+[ext_resource type="PackedScene" uid="uid://b7ed5kuqyp6mu" path="res://grid-based-4-direction-movement/scenes/obstacle.tscn" id="2_mfvvi"]
+[ext_resource type="Script" uid="uid://dvtt4mupvciid" path="res://grid-based-4-direction-movement/scripts/map_generator.gd" id="3_mfvvi"]
+
+[node name="Main" type="Node2D" unique_id=1811881525]
+
+[node name="Player" parent="." unique_id=1819056591 instance=ExtResource("1_bdhqf")]
+
+[node name="Map Generator" type="Node2D" parent="." unique_id=1974717944]
+script = ExtResource("3_mfvvi")
+wall_prefab = ExtResource("2_mfvvi")

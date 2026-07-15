@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://b7ed5kuqyp6mu"]
+
+[ext_resource type="Script" uid="uid://p7a41wbtw3cw" path="res://grid-based-4-direction-movement/scripts/obstacle.gd" id="1_4vy7p"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_kfqix"]
+size = Vector2(64, 64)
+
+[node name="Obstacle" type="Node2D" unique_id=1195580066]
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=317070754]
+texture = SubResource("PlaceholderTexture2D_kfqix")
+script = ExtResource("1_4vy7p")
